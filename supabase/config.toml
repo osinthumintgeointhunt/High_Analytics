@@ -1,0 +1,4 @@
+project_id = "gfpyjjhwwkcwigxdymlp"
+
+[functions.admin-set-user-disabled]
+verify_jwt = false
