@@ -293,6 +293,20 @@ const DICT: Record<string, string[]> = {
   im_col_addr: ['Адрес', 'Address', 'Dirección', '地址', 'पता', 'Adresse', 'Adresse'],
   im_col_coords: ['Координаты', 'Coordinates', 'Coordenadas', '坐标', 'निर्देशांक', 'Coordonnées', 'Koordinaten'],
 
+  // Dashboard
+  db_overview: ['Обзор платформы. Разделы с пометкой DEMO пока не содержат реальных данных и расчётов — это демонстрационные модули.', 'Platform overview. Sections marked DEMO contain no real data or calculations yet — they are demo modules.', 'Resumen de la plataforma. Las secciones marcadas DEMO aún no contienen datos ni cálculos reales: son módulos de demostración.', '平台概览。标记为 DEMO 的板块暂无真实数据和计算 — 仅为演示模块。', 'प्लेटफ़ॉर्म का अवलोकन। DEMO चिह्नित अनुभागों में अभी कोई वास्तविक डेटा या गणना नहीं है — ये डेमो मॉड्यूल हैं।', 'Aperçu de la plateforme. Les sections marquées DEMO ne contiennent pas encore de données ni de calculs réels — ce sont des modules de démonstration.', 'Plattformübersicht. Mit DEMO markierte Bereiche enthalten noch keine echten Daten oder Berechnungen — es sind Demo-Module.'],
+  db_my_studies: ['Мои исследования Market Radar', 'My Market Radar studies', 'Mis estudios de Market Radar', '我的 Market Radar 研究', 'मेरे Market Radar अध्ययन', 'Mes études Market Radar', 'Meine Market-Radar-Studien'],
+  db_signin: ['вход', 'sign in', 'iniciar sesión', '登录', 'साइन इन', 'connexion', 'Anmeldung'],
+  db_geo_public: ['Объектов в GeoRadar (публичных)', 'GeoRadar objects (public)', 'Objetos en GeoRadar (públicos)', 'GeoRadar 对象（公开）', 'GeoRadar ऑब्जेक्ट (सार्वजनिक)', 'Objets GeoRadar (publics)', 'GeoRadar-Objekte (öffentlich)'],
+  db_geo_demo: ['Объектов DEMO', 'DEMO objects', 'Objetos DEMO', 'DEMO 对象', 'DEMO ऑब्जेक्ट', 'Objets DEMO', 'DEMO-Objekte'],
+  db_library: ['Research Library', 'Research Library', 'Research Library', '研究资料库', 'रिसर्च लाइब्रेरी', 'Bibliothèque de recherche', 'Research-Bibliothek'],
+  db_open: ['открыть', 'open', 'abrir', '打开', 'खोलें', 'ouvrir', 'öffnen'],
+  db_open_arrow: ['Открыть →', 'Open →', 'Abrir →', '打开 →', 'खोलें →', 'Ouvrir →', 'Öffnen →'],
+
+  // Library
+  lb_need_login: ['Библиотека сохранённых исследований доступна после входа.', 'The library of saved studies is available after sign-in.', 'La biblioteca de estudios guardados está disponible tras iniciar sesión.', '登录后可使用已保存研究的资料库。', 'सहेजे गए अध्ययनों की लाइब्रेरी साइन इन के बाद उपलब्ध है।', 'La bibliothèque des études enregistrées est disponible après connexion.', 'Die Bibliothek gespeicherter Studien ist nach Anmeldung verfügbar.'],
+  lb_col_created: ['Создано', 'Created', 'Creado', '创建时间', 'बनाया गया', 'Créé', 'Erstellt'],
+
   // Coming Soon
   cs_badge: ['Coming Soon — раздел не реализован', 'Coming Soon — section not implemented', 'Coming Soon — sección no implementada', '即将推出 — 板块尚未实现', 'Coming Soon — अनुभाग लागू नहीं है', 'Coming Soon — section non implémentée', 'Coming Soon — Bereich nicht umgesetzt'],
   cs_generic: ['Этот раздел пока не реализован: в нём нет данных и расчётов.', 'This section is not implemented yet: it has no data or calculations.', 'Esta sección aún no está implementada: no tiene datos ni cálculos.', '此板块尚未实现：暂无数据和计算。', 'यह अनुभाग अभी लागू नहीं है: इसमें कोई डेटा या गणना नहीं है।', 'Cette section n’est pas encore implémentée : aucune donnée ni calcul.', 'Dieser Bereich ist noch nicht umgesetzt: keine Daten oder Berechnungen.'],
