@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CATS, CAT_MAP, STATUS_LABEL, type CatKey } from '@/lib/geo';
 import { getSupabase } from '@/lib/supabase/client';
+import { useI18n } from '@/lib/i18n';
 import { downloadFile } from '@/lib/radar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,6 +21,7 @@ type DirRow = {
 };
 
 export function DirectoryView() {
+  const { t } = useI18n();
   const [rows, setRows] = useState<DirRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -40,7 +42,7 @@ export function DirectoryView() {
       .select('id, name, category, address, site, source_name, source_url, checked_at, status')
       .limit(1000)
       .then(({ data, error }) => {
-        if (error) setError('Не удалось загрузить каталог: ' + error.message);
+        if (error) setError(t('dir_load_err') + error.message);
         else setRows(data ?? []);
         setLoading(false);
       });
@@ -83,22 +85,22 @@ export function DirectoryView() {
         <Input
           type="search"
           className="ha-input flex-1 min-w-[220px]"
-          placeholder="Поиск по названию или адресу"
+          placeholder={t('geo_search')}
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <select className="ha-input w-auto" value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Категория">
-          <option value="">Все категории</option>
+        <select className="ha-input w-auto" value={cat} onChange={(e) => setCat(e.target.value)} aria-label={t('geo_category')}>
+          <option value="">{t('dir_all_cats')}</option>
           {CATS.map((c) => (
-            <option key={c.key} value={c.key}>{c.label}</option>
+            <option key={c.key} value={c.key}>{t(`cat_${c.key}`)}</option>
           ))}
         </select>
-        <Button variant="ghost" className="ha-btn ha-btn-sm ha-btn-ghost" onClick={exportCsv}>Экспорт CSV</Button>
+        <Button variant="ghost" className="ha-btn ha-btn-sm ha-btn-ghost" onClick={exportCsv}>{t('geo_export_csv')}</Button>
       </div>
 
       {error && <p className="text-sm mb-3" style={{ color: 'var(--bad)' }}>{error}</p>}
       {loading && <p className="text-muted">Загрузка…</p>}
-      {!loading && !filtered.length && <p className="text-muted">Нет результатов.</p>}
+      {!loading && !filtered.length && <p className="text-muted">{t('dir_no_results')}</p>}
 
       <div className="grid md:grid-cols-2 gap-3">
         {filtered.slice(0, 100).map((r) => (
@@ -107,7 +109,7 @@ export function DirectoryView() {
               <b>{r.name}</b>
               <div className="flex items-center gap-2">
                 {r.status === 'demo' && <span className="ha-badge-demo">DEMO</span>}
-                <button className="text-lg" onClick={() => toggleFav(r.id)} aria-label="В избранное">
+                <button className="text-lg" onClick={() => toggleFav(r.id)} aria-label={t('dir_fav')}>
                   {favorites[r.id] ? '★' : '☆'}
                 </button>
               </div>
@@ -119,7 +121,7 @@ export function DirectoryView() {
             {r.address && <p className="text-sm">{r.address}</p>}
             {(r.source_name || r.source_url) && (
               <p className="text-xs text-muted mt-1">
-                Источник: {r.source_url ? (
+                {t('dir_source')}: {r.source_url ? (
                   <a href={r.source_url} target="_blank" rel="noopener noreferrer" className="text-accent break-all">{r.source_name || r.source_url}</a>
                 ) : (
                   r.source_name
@@ -130,7 +132,7 @@ export function DirectoryView() {
           </div>
         ))}
       </div>
-      {filtered.length > 100 && <p className="text-sm text-muted mt-3">Показаны первые 100. Уточните поиск.</p>}
+      {filtered.length > 100 && <p className="text-sm text-muted mt-3">{t('geo_first100')}</p>}
     </div>
   );
 }
