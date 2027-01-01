@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/supabase/auth';
 import { demoStudy, computeIndexes, METRICS, METRIC_KEYS, COLORS } from '@/lib/radar';
 import { RadarChart, RadarLegend } from '@/components/radar-charts';
+import { useI18n } from '@/lib/i18n';
 import { makeDemoPoints } from '@/lib/geo';
 
 export function HomeView() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [stats, setStats] = useState({ studies: null as number | null, objects: null as number | null });
 
   useEffect(() => {
@@ -35,24 +37,21 @@ export function HomeView() {
           <h1 className="text-[clamp(38px,8vw,84px)] leading-none tracking-tight font-extrabold mt-4 mb-3">
             HIGH ANALYTICS
           </h1>
-          <p className="text-2xl mb-2">Данные, которые превращаются в решения.</p>
-          <p className="text-lg text-muted max-w-[62ch]">
-            Аналитические инструменты для бизнеса. Исследуйте рынок, сравнивайте конкурентов,
-            находите точки роста и принимайте решения на основе структурированной информации.
-          </p>
+          <p className="text-2xl mb-2">{t('hm_tagline')}</p>
+          <p className="text-lg text-muted max-w-[62ch]">{t('hm_intro')}</p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link href="/radar" className="ha-btn">Начать анализ</Link>
-            <Link href="/radar" className="ha-btn ha-btn-ghost">Посмотреть демо</Link>
+            <Link href="/radar" className="ha-btn">{t('hm_start')}</Link>
+            <Link href="/radar" className="ha-btn ha-btn-ghost">{t('hm_demo')}</Link>
           </div>
         </div>
         <div className="ha-card">
           <div className="flex justify-between items-center mb-2">
-            <b>Пример анализа</b>
-            <span className="ha-tag">Демо-данные</span>
+            <b>{t('hm_example')}</b>
+            <span className="ha-tag">{t('hm_demo_data')}</span>
           </div>
-          <RadarChart companies={demo.companies} />
-          <RadarLegend companies={demo.companies} />
-          <p className="text-xs text-muted mt-2">Компании вымышлены. Индексы: {indexes.map((v) => v.toFixed(1)).join(', ')}.</p>
+          <RadarChart companies={demo.companies} shorts={Object.fromEntries(METRICS.map((m) => [m.key, t(`ms_${m.key}`)]))} ariaChart={t('rd_chart_aria')} />
+          <RadarLegend companies={demo.companies} unnamed={t('rd_unnamed')} />
+          <p className="text-xs text-muted mt-2">{t('hm_demo_note').replace('{n}', indexes.map((v) => v.toFixed(1)).join(', '))}</p>
         </div>
       </div>
 

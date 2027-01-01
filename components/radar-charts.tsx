@@ -6,7 +6,15 @@ function polar(cx: number, cy: number, r: number, i: number) {
   return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
 }
 
-export function RadarChart({ companies }: { companies: StudyCompany[] }) {
+export function RadarChart({
+  companies,
+  shorts,
+  ariaChart,
+}: {
+  companies: StudyCompany[];
+  shorts: Partial<Record<MetricKey, string>>;
+  ariaChart: string;
+}) {
   const cx = 200;
   const cy = 185;
   const r = 118;
@@ -16,7 +24,7 @@ export function RadarChart({ companies }: { companies: StudyCompany[] }) {
   );
 
   return (
-    <svg viewBox="-24 0 448 370" width="100%" role="img" aria-label="Радарная диаграмма по 8 показателям">
+    <svg viewBox="-24 0 448 370" width="100%" role="img" aria-label={ariaChart}>
       {rings.map((pts, i) => (
         <polygon key={i} points={pts} fill="none" stroke="var(--l)" />
       ))}
@@ -36,7 +44,7 @@ export function RadarChart({ companies }: { companies: StudyCompany[] }) {
             fontSize="12"
             fill="var(--m)"
           >
-            {m.short}
+            {shorts[m.key] ?? m.short}
           </text>
         );
       })}
@@ -54,33 +62,43 @@ export function RadarChart({ companies }: { companies: StudyCompany[] }) {
   );
 }
 
-export function RadarLegend({ companies }: { companies: StudyCompany[] }) {
+export function RadarLegend({ companies, unnamed }: { companies: StudyCompany[]; unnamed: string }) {
   return (
     <div className="flex flex-wrap gap-3 text-[13px] text-muted">
       {companies.map((c, j) => (
         <span key={j} className="inline-flex items-center gap-1.5">
           <i className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: COLORS[j] }} />
-          {c.name || 'Без названия'}
+          {c.name || unnamed}
         </span>
       ))}
     </div>
   );
 }
 
-export function PositioningMatrix({ companies }: { companies: StudyCompany[] }) {
+export function PositioningMatrix({
+  companies,
+  axisPrice,
+  axisQuality,
+  ariaMatrix,
+}: {
+  companies: StudyCompany[];
+  axisPrice: string;
+  axisQuality: string;
+  ariaMatrix: string;
+}) {
   const X = (v: number) => 46 + ((v - 1) / 9) * 290;
   const Y = (v: number) => 250 - ((v - 1) / 9) * 220;
   return (
-    <svg viewBox="0 0 420 290" width="100%" role="img" aria-label="Матрица позиционирования цена — качество">
+    <svg viewBox="0 0 420 290" width="100%" role="img" aria-label={ariaMatrix}>
       <line x1="46" y1="250" x2="336" y2="250" stroke="var(--m)" />
       <line x1="46" y1="30" x2="46" y2="250" stroke="var(--m)" />
       <line x1={X(5.5)} y1="30" x2={X(5.5)} y2="250" stroke="var(--l)" strokeDasharray="4" />
       <line x1="46" y1={Y(5.5)} x2="336" y2={Y(5.5)} stroke="var(--l)" strokeDasharray="4" />
       <text x="191" y="278" textAnchor="middle" fontSize="12" fill="var(--m)">
-        Ценовая привлекательность →
+        {axisPrice}
       </text>
       <text x="14" y="140" fontSize="12" fill="var(--m)" transform="rotate(-90 14 140)" textAnchor="middle">
-        Качество →
+        {axisQuality}
       </text>
       {companies.map((c, j) => (
         <g key={j}>
@@ -98,13 +116,15 @@ export function MetricBars({
   companies,
   indexes,
   order,
+  locale,
 }: {
   companies: StudyCompany[];
   indexes: number[];
   order: number[];
+  locale: string;
 }) {
   const f1 = (v: number) =>
-    v.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return (
     <div>
       {order.map((i) => (

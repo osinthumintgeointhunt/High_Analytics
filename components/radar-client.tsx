@@ -3,17 +3,20 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { RadarWorkbench } from '@/components/radar-workbench';
+import { useI18n } from '@/lib/i18n';
 import { getSupabase } from '@/lib/supabase/client';
 import { blankStudy, demoStudy, makeCompany, type StudyState, type MetricKey } from '@/lib/radar';
 
 function Loader() {
-  return <p className="text-muted mt-6">Загрузка исследования…</p>;
+  const { t } = useI18n();
+  return <p className="text-muted mt-6">{t('rd_loading')}</p>;
 }
 
 function NotFound() {
+  const { t } = useI18n();
   return (
     <div className="ha-card mt-6 max-w-[520px]">
-      <p>Исследование не найдено или оно принадлежит другому пользователю.</p>
+      <p>{t('rd_not_found')}</p>
     </div>
   );
 }
