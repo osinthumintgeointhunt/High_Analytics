@@ -72,7 +72,7 @@ export function DirectoryView() {
     };
     const header = 'name,category,address,lat,lon,site,source,checked,status';
     const lines = filtered.map((r) =>
-      [r.name, CAT_MAP[r.category]?.label ?? r.category, r.address, r.site, r.source_name, r.checked_at ?? '', STATUS_LABEL[r.status]]
+      [r.name, CAT_MAP[r.category]?.label ?? r.category, r.address, r.site, r.source_name, r.checked_at ?? '', t(STATUS_LABEL[r.status])]
         .map(esc)
         .join(',')
     );
@@ -116,7 +116,7 @@ export function DirectoryView() {
             </div>
             <p className="text-sm text-muted my-1">
               <i className="inline-block w-2.5 h-2.5 rounded-full mr-1" style={{ background: CAT_MAP[r.category]?.color }} />
-              {CAT_MAP[r.category]?.label ?? r.category} · {STATUS_LABEL[r.status]}
+              {CAT_MAP[r.category]?.label ?? r.category} · {t(STATUS_LABEL[r.status])}
             </p>
             {r.address && <p className="text-sm">{r.address}</p>}
             {(r.source_name || r.source_url) && (

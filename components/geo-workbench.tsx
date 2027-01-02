@@ -369,7 +369,6 @@ export function GeoRadarWorkbench() {
         lat: p.lat,
         lon: p.lon,
         checked_at: p.chk || null,
-        status: p.st,
         visibility: 'public',
       })
       .select('id')
@@ -493,7 +492,7 @@ export function GeoRadarWorkbench() {
           site: p.site,
           source: p.src,
           checked: p.chk,
-          status: STATUS_LABEL[p.st],
+          status: t(STATUS_LABEL[p.st]),
         },
       })),
     };
@@ -508,7 +507,7 @@ export function GeoRadarWorkbench() {
     const rows = [
       'name,category,address,lat,lon,description,site,source,checked,status',
       ...filtered.map((p) =>
-        [p.name, CAT_MAP[p.cat]?.label ?? p.cat, p.addr, p.lat, p.lon, p.desc, p.site, p.src, p.chk, STATUS_LABEL[p.st]]
+        [p.name, CAT_MAP[p.cat]?.label ?? p.cat, p.addr, p.lat, p.lon, p.desc, p.site, p.src, p.chk, t(STATUS_LABEL[p.st])]
           .map(q)
           .join(',')
       ),
@@ -692,10 +691,7 @@ export function GeoRadarWorkbench() {
               </div>
               <div>
                 <label className="ha-label" htmlFor="gst2">{t('geo_status')}</label>
-                <select id="gst2" className="ha-input" value={editing.st} onChange={(e) => setEditing({ ...editing, st: e.target.value as GeoPoint['st'] })}>
-                  <option value="unverified">{t('st_unverified')}</option>
-                  <option value="verified">{t('st_verified')}</option>
-                </select>
+                <div id="gst2" className="ha-input flex items-center text-muted">{t(`st_${editing.st}`)}</div>
               </div>
             </div>
             <label className="ha-label" htmlFor="ga">{t('geo_address')}</label>
@@ -754,7 +750,6 @@ export function GeoRadarWorkbench() {
                           lat: editing.lat,
                           lon: editing.lon,
                           checked_at: editing.chk || null,
-                          status: editing.st,
                         })
                         .eq('id', editing.id)
                         .then(({ error }) => { if (error) setNote(t('gw_update_err') + error.message); });
