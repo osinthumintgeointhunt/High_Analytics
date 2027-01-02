@@ -92,7 +92,7 @@ export function GeoRadarWorkbench() {
             }))
           );
         } else if (error) {
-          setNote('Не удалось загрузить объекты из базы: ' + error.message);
+          setNote(t('gw_load_err') + error.message);
         }
         setLoadingDb(false);
       });
@@ -147,7 +147,7 @@ export function GeoRadarWorkbench() {
           if (!im) {
             im = new Image();
             im.onload = () => setMs((p) => ({ ...p }));
-            im.onerror = () => setNote(`Подложка «${provider.label}» не загружается. Выберите другого провайдера.`);
+            im.onerror = () => setNote(t('gw_basemap_err').replace('{p}', provider.label));
             im.src = tileUrl(ms.tp, tz, ((tx % n) + n) % n, ty);
             tileCache.current.set(key, im);
           }
@@ -323,7 +323,7 @@ export function GeoRadarWorkbench() {
       if (g) {
         setEditing({ ...editing, lat: +g.lat.toFixed(6), lon: +g.lon.toFixed(6) });
         setMs((p) => ({ ...p, pick: false }));
-        setNote('Точка выбрана. Сохраните форму.');
+        setNote(t('gw_pick_done'));
       }
       return;
     }
@@ -353,7 +353,7 @@ export function GeoRadarWorkbench() {
 
   const saveToDb = async (p: GeoPoint) => {
     if (!user) {
-      setNote('Добавление объектов в базу доступно после входа.');
+      setNote(t('gw_need_login_add'));
       return;
     }
     const supabase = getSupabase();
@@ -375,14 +375,14 @@ export function GeoRadarWorkbench() {
       .select('id')
       .maybeSingle();
     if (error || !data) {
-      setNote('Не удалось сохранить объект: ' + (error?.message ?? 'неизвестная ошибка'));
+      setNote(t('gw_save_err') + (error?.message ?? t('gw_unknown_err')));
       return;
     }
     setDbPoints((prev) => [
       ...prev,
       { ...p, id: data.id },
     ]);
-    setNote('Объект сохранён в базу.');
+    setNote(t('gw_saved'));
   };
 
   const deleteFromDb = async (id: string) => {
@@ -439,7 +439,7 @@ export function GeoRadarWorkbench() {
           });
         }
       } catch {
-        setNote('Не удалось прочитать файл.');
+        setNote(t('gw_file_err'));
         return;
       }
       if (out.length && user) {
@@ -468,12 +468,12 @@ export function GeoRadarWorkbench() {
             if (data) saved.push({ ...p, id: data.id });
           }
           setDbPoints((prev) => [...saved, ...prev]);
-          setNote(`Импортировано объектов: ${saved.length}${bad ? `, пропущено строк: ${bad}` : ''}. Статус: «не проверено».`);
+          setNote(t('gw_imported').replace('{n}', String(saved.length)).replace('{bad}', bad ? t('gw_skipped').replace('{n}', String(bad)) : ''));
         })();
       } else if (out.length) {
-        setNote(`Найдено объектов: ${out.length}. Импорт в базу доступен после входа.`);
+        setNote(t('gw_found_noauth').replace('{n}', String(out.length)));
       } else {
-        setNote('Подходящих объектов не найдено.');
+        setNote(t('gw_none_found'));
       }
     };
     reader.readAsText(f);
@@ -592,7 +592,7 @@ export function GeoRadarWorkbench() {
                 <>
                   <input
                     className="ha-input mt-1.5"
-                    placeholder="https://…/{z}/{x}/{y}.png?key=ВАШ_КЛЮЧ"
+                    placeholder={t('gw_key_ph')}
                     defaultValue={customTileUrl()}
                     onChange={(e) => { setCustomTileUrl(e.target.value); tileCache.current.clear(); setMs((p) => ({ ...p })); }}
                   />
@@ -630,7 +630,7 @@ export function GeoRadarWorkbench() {
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
             onWheel={(e) => { e.preventDefault(); zoom(-e.deltaY * 0.0015, e.nativeEvent.offsetX, e.nativeEvent.offsetY); }}
-            aria-label="Карта объектов"
+            aria-label={t('gw_map_aria')}
           />
           <div className="absolute right-2.5 top-2.5 flex flex-col gap-1.5">
             <button className="w-11 h-11 rounded-[10px] border border-hair bg-surface text-main text-xl" onClick={() => zoom(1)} aria-label={t('geo_zoom_in')}>+</button>
@@ -732,9 +732,9 @@ export function GeoRadarWorkbench() {
               <Button
                 className="ha-btn"
                 onClick={() => {
-                  if (!editing.name.trim()) { setFormError('Укажите название.'); return; }
+                  if (!editing.name.trim()) { setFormError(t('gw_err_name')); return; }
                   if (!isFinite(editing.lat) || editing.lat < -85 || editing.lat > 85 || !isFinite(editing.lon) || editing.lon < -180 || editing.lon > 180) {
-                    setFormError('Укажите корректные координаты (широта −85…85, долгота −180…180).');
+                    setFormError(t('gw_err_coords'));
                     return;
                   }
                   if (editingNew) saveToDb(editing);
@@ -757,7 +757,7 @@ export function GeoRadarWorkbench() {
                           status: editing.st,
                         })
                         .eq('id', editing.id)
-                        .then(({ error }) => { if (error) setNote('Не удалось обновить объект: ' + error.message); });
+                        .then(({ error }) => { if (error) setNote(t('gw_update_err') + error.message); });
                     }
                     setEditing(null);
                   }

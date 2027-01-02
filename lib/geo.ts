@@ -18,8 +18,8 @@ export const CAT_MAP: Record<string, (typeof CATS)[number]> = Object.fromEntries
 
 export const STATUS_LABEL: Record<string, string> = {
   demo: 'DEMO',
-  unverified: 'не проверено',
-  verified: 'проверено',
+  unverified: 'st_unverified',
+  verified: 'st_verified',
 };
 
 export type GeoPoint = {
@@ -77,7 +77,7 @@ export const ila = (y: number) => {
 export const TILE_PROVIDERS = [
   { key: 'esri', label: 'Esri: Streets', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', attribution: '© Esri, HERE, Garmin, OpenStreetMap contributors' },
   { key: 'esrig', label: 'Esri: Light gray', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attribution: '© Esri, HERE, Garmin, OpenStreetMap contributors' },
-  { key: 'esrisat', label: 'Esri: Спутник', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: '© Esri, Maxar, Earthstar Geographics' },
+  { key: 'esrisat', label: 'Esri: Satellite', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attribution: '© Esri, Maxar, Earthstar Geographics' },
   { key: 'osm', label: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', attribution: '© OpenStreetMap contributors' },
   { key: 'osmde', label: 'OSM Germany', url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', attribution: '© OpenStreetMap contributors' },
   { key: 'otm', label: 'OpenTopoMap (terrain)', url: 'https://tile.opentopomap.org/{z}/{x}/{y}.png', attribution: '© OpenStreetMap contributors, © OpenTopoMap (CC-BY-SA)' },
@@ -140,14 +140,14 @@ export function normalizeRow(
   }
   return {
     id: `i${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
-    name: String(props.name || props.title || 'Без названия'),
+    name: String(props.name || props.title || 'rd_unnamed'),
     cat: key,
     addr: String(props.address || props.addr || ''),
     lat,
     lon,
     desc: String(props.description || props.desc || ''),
     site: String(props.site || props.website || ''),
-    src: String(props.source || '') || `Импорт: ${fileName}`,
+    src: String(props.source || '') || `gw_import:{fileName}`,
     chk: String(props.checked || ''),
     st: 'unverified',
   };

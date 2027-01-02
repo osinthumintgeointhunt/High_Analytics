@@ -183,9 +183,9 @@ export function AdminView() {
                 <th className="text-left py-2 pr-3 font-semibold">{t('ad_col_email')}</th>
                 <th className="text-left py-2 pr-3 font-semibold">{t('ad_col_role')}</th>
                 <th className="text-left py-2 pr-3 font-semibold">{t('ad_col_created')}</th>
-                <th className="text-right py-2 px-3 font-semibold">Исслед.</th>
-                <th className="text-right py-2 px-3 font-semibold">Гео</th>
-                <th className="py-2 font-semibold">Статус</th>
+                <th className="text-right py-2 px-3 font-semibold">{t('ad_col_studies')}</th>
+                <th className="text-right py-2 px-3 font-semibold">{t('ad_col_geo')}</th>
+                <th className="py-2 font-semibold">{t('c_status')}</th>
               </tr>
             </thead>
             <tbody>

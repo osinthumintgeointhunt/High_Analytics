@@ -99,7 +99,7 @@ export function DirectoryView() {
       </div>
 
       {error && <p className="text-sm mb-3" style={{ color: 'var(--bad)' }}>{error}</p>}
-      {loading && <p className="text-muted">Загрузка…</p>}
+      {loading && <p className="text-muted">{t('c_loading')}</p>}
       {!loading && !filtered.length && <p className="text-muted">{t('dir_no_results')}</p>}
 
       <div className="grid md:grid-cols-2 gap-3">

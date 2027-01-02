@@ -57,22 +57,22 @@ export function HomeView() {
 
       <div className="grid md:grid-cols-2 gap-4 my-6">
         <div className="ha-card">
-          <h3 className="font-semibold mb-2">Что позволяет делать High Analytics</h3>
+          <h3 className="font-semibold mb-2">{t('hm_can_do')}</h3>
           <ul className="list-disc pl-5 text-muted">
-            <li>Анализировать конкурентную среду</li>
-            <li>Сравнивать компании по ключевым показателям</li>
-            <li>Оценивать собственное позиционирование</li>
-            <li>Выявлять преимущества, слабые места и точки роста</li>
-            <li>Получать структурированные выводы</li>
+            <li>{t('hm_can_1')}</li>
+            <li>{t('hm_can_2')}</li>
+            <li>{t('hm_can_3')}</li>
+            <li>{t('hm_can_4')}</li>
+            <li>{t('hm_can_5')}</li>
           </ul>
         </div>
         <div className="ha-card">
-          <h3 className="font-semibold mb-2">Почему это удобно</h3>
+          <h3 className="font-semibold mb-2">{t('hm_why')}</h3>
           <ul className="list-disc pl-5 text-muted">
-            <li>Интерактивный формат и понятная визуализация</li>
-            <li>Самостоятельная работа без аналитика</li>
-            <li>Экономия времени на первичном анализе</li>
-            <li>Сохранение результатов в облако, экспорт в CSV и PDF</li>
+            <li>{t('hm_why_1')}</li>
+            <li>{t('hm_why_2')}</li>
+            <li>{t('hm_why_3')}</li>
+            <li>{t('hm_why_4')}</li>
           </ul>
         </div>
       </div>
@@ -80,21 +80,21 @@ export function HomeView() {
       <div className="grid md:grid-cols-3 gap-4 my-6">
         <Link href="/radar" className="ha-card hover:border-accent transition-colors">
           <h3 className="font-semibold">Market Radar</h3>
-          <p className="text-sm text-muted">Сравнительная модель по 8 показателям с настраиваемыми весами.</p>
+          <p className="text-sm text-muted">{t('hm_radar_desc')}</p>
         </Link>
         <Link href="/geo" className="ha-card hover:border-accent transition-colors">
           <h3 className="font-semibold">Business GeoRadar</h3>
-          <p className="text-sm text-muted">Карта объектов, кластеры, фильтры, импорт и экспорт данных.</p>
+          <p className="text-sm text-muted">{t('hm_geo_desc')}</p>
         </Link>
         <Link href="/directory" className="ha-card hover:border-accent transition-colors">
           <h3 className="font-semibold">Business Directory</h3>
-          <p className="text-sm text-muted">Каталог организаций с источниками и статусами проверки.</p>
+          <p className="text-sm text-muted">{t('hm_dir_desc')}</p>
         </Link>
       </div>
 
       <div className="ha-card text-center my-8">
-        <h2 className="text-2xl font-bold mb-3">Начните с анализа собственного рынка</h2>
-        <Link href="/radar" className="ha-btn">Начать анализ</Link>
+        <h2 className="text-2xl font-bold mb-3">{t('hm_cta')}</h2>
+        <Link href="/radar" className="ha-btn">{t('hm_start')}</Link>
       </div>
     </div>
   );
