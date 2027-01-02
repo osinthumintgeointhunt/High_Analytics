@@ -36,13 +36,11 @@ type Lead = {
   created_at: string;
 };
 
-const SOURCES = [
-  { name: 'OpenStreetMap Overpass API', status: 'connected', note: 'Без ключа' },
-  { name: 'Esri / OSM / OpenTopoMap tiles', status: 'connected', note: 'Без ключа' },
-  { name: 'ЕГРЮЛ / ФНС', status: 'planned', note: 'Требуется ключ' },
-  { name: 'zakupki.gov.ru', status: 'planned', note: 'Требуется ключ' },
-  { name: 'Росстат', status: 'planned', note: 'Требуется ключ' },
-];
+type DataSource = {
+  name: string;
+  status: string;
+  note: string;
+};
 
 const fmt = (d: string) => new Date(d).toLocaleString();
 
@@ -53,16 +51,18 @@ export function AdminView() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [sources, setSources] = useState<DataSource[]>([]);
   const [err, setErr] = useState('');
   const [note, setNote] = useState('');
 
   const load = useCallback(async () => {
     setErr('');
     const supabase = getSupabase();
-    const [s, u, l] = await Promise.all([
+    const [s, u, l, src] = await Promise.all([
       supabase.rpc('admin_platform_stats'),
       supabase.rpc('admin_list_users'),
       supabase.rpc('admin_list_leads'),
+      supabase.from('data_sources').select('*').order('name'),
     ]);
     if (s.error || u.error || l.error) {
       setErr(
@@ -74,6 +74,7 @@ export function AdminView() {
     setStats(s.data?.[0] ?? null);
     setUsers(u.data ?? []);
     setLeads(l.data ?? []);
+    if (!src.error) setSources(src.data ?? []);
   }, []);
 
   useEffect(() => {
@@ -242,7 +243,7 @@ export function AdminView() {
               </tr>
             </thead>
             <tbody>
-              {SOURCES.map((s) => (
+              {sources.map((s) => (
                 <tr key={s.name} className="border-t border-hair">
                   <td className="py-2 pr-3">{s.name}</td>
                   <td className="py-2 pr-3" style={{ color: s.status === 'connected' ? 'var(--ok)' : 'var(--m)' }}>

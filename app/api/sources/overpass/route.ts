@@ -9,10 +9,13 @@ const ALLOWED_QUERIES = new Set(['rest', 'retail', 're', 'man', 'svc', 'log', 'e
 const OSM_FILTERS: Record<string, string> = {
   rest: 'node["amenity"~"restaurant|cafe|fast_food"](viewbox,BBOX);',
   retail: 'node["shop"](viewbox,BBOX);',
-  re: 'node["office"](viewbox,BBOX);',
+  // недвижимость: офисы с тегами недвижимости, чтобы не пересекаться с svc
+  re: 'nwr["office"~"estate_agent|property|housing"](viewbox,BBOX);',
   man: 'nwr["man_made"="works"](viewbox,BBOX);',
-  svc: 'node["office"](viewbox,BBOX);',
-  log: 'node["amenity"="logistics"](viewbox,BBOX);',
+  // услуги: офисы и компании, кроме недвижимости
+  svc: 'nwr["office"](viewbox,BBOX);nwr["craft"](viewbox,BBOX);',
+  // логистика: склады и грузовые терминалы (amenity=logistics почти не встречается)
+  log: 'nwr["landuse"="industrial"]["industrial"~"warehouse|port"](viewbox,BBOX);nwr["building"="warehouse"](viewbox,BBOX);nwr["amenity"="courier"](viewbox,BBOX);',
   edu: 'node["amenity"~"school|college|university"](viewbox,BBOX);',
   hc: 'node["amenity"~"hospital|clinic|doctors|pharmacy"](viewbox,BBOX);',
   hotel: 'node["tourism"~"hotel|guest_house|hostel"](viewbox,BBOX);',

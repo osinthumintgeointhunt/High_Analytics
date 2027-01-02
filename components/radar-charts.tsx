@@ -131,7 +131,7 @@ export function MetricBars({
         <div key={i} className="grid grid-cols-[110px_1fr_46px] items-center gap-2.5 my-2 text-sm">
           <span className="truncate">{companies[i].name || ''}</span>
           <div className="h-3 rounded-md bg-surface2 overflow-hidden">
-            <div className="h-full rounded-md transition-all duration-300" style={{ width: `${indexes[i] * 10}%`, background: COLORS[i] }} />
+            <div className="h-full rounded-md transition-[width] duration-500 ease-out" style={{ width: `${indexes[i] * 10}%`, background: COLORS[i] }} />
           </div>
           <b className="text-right">{f1(indexes[i])}</b>
         </div>

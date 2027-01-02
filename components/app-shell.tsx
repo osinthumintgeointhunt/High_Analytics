@@ -160,7 +160,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main key={pathname} className="ha-page flex-1">{children}</main>
 
       <footer className="border-t border-hair py-6 text-muted text-sm">
         <div className="mx-auto max-w-[1100px] px-5 flex flex-wrap gap-4 justify-between">
